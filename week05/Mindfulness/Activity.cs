@@ -84,6 +84,13 @@ public class Activity
         }
     }
 
+    // Whole seconds remaining until the end time (at least 1)
+    protected int SecondsLeft(DateTime endTime)
+    {
+        int seconds = (int)Math.Ceiling((endTime - DateTime.Now).TotalSeconds);
+        return Math.Max(seconds, 1);
+    }
+
     // Returns a random item, without repeating any item until all have been used.
     protected string GetUnusedRandomItem(List<string> allItems, List<string> unusedItems)
     {

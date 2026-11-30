@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Threading;
 
 public class ListingActivity : Activity
 {
@@ -53,12 +54,7 @@ public class ListingActivity : Activity
         while (DateTime.Now < endTime)
         {
             Console.Write("> ");
-            string item = Console.ReadLine();
-
-            if (item == null)
-            {
-                break;
-            }
+            string item = ReadLineUntil(endTime);
 
             if (!string.IsNullOrWhiteSpace(item))
             {
@@ -66,6 +62,48 @@ public class ListingActivity : Activity
             }
         }
 
+        Console.WriteLine();
+        Console.WriteLine("Time is up!");
         return items;
+    }
+
+    // Reads what the user types, but stops as soon as the end time is reached,
+    // so the activity ends on time even if the user is in the middle of typing.
+    private string ReadLineUntil(DateTime endTime)
+    {
+        string text = "";
+
+        while (DateTime.Now < endTime)
+        {
+            if (Console.KeyAvailable)
+            {
+                ConsoleKeyInfo key = Console.ReadKey(true);
+
+                if (key.Key == ConsoleKey.Enter)
+                {
+                    Console.WriteLine();
+                    return text;
+                }
+                else if (key.Key == ConsoleKey.Backspace)
+                {
+                    if (text.Length > 0)
+                    {
+                        text = text.Substring(0, text.Length - 1);
+                        Console.Write("\b \b");
+                    }
+                }
+                else if (!char.IsControl(key.KeyChar))
+                {
+                    text += key.KeyChar;
+                    Console.Write(key.KeyChar);
+                }
+            }
+            else
+            {
+                Thread.Sleep(50);
+            }
+        }
+
+        return text;
     }
 }

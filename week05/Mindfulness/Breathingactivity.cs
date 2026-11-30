@@ -18,10 +18,16 @@ public class BreathingActivity : Activity
         {
             Console.WriteLine();
             Console.Write("Breathe in...");
-            ShowCountDown(4);
+            ShowCountDown(Math.Min(4, SecondsLeft(endTime)));
             Console.WriteLine();
+
+            if (DateTime.Now >= endTime)
+            {
+                break;
+            }
+
             Console.Write("Now breathe out...");
-            ShowCountDown(6);
+            ShowCountDown(Math.Min(6, SecondsLeft(endTime)));
             Console.WriteLine();
         }
 

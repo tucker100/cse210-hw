@@ -72,7 +72,7 @@ public class ReflectingActivity : Activity
         while (DateTime.Now < endTime)
         {
             Console.Write($"> {GetRandomQuestion()} ");
-            ShowSpinner(10);
+            ShowSpinner(Math.Min(10, SecondsLeft(endTime)));
             Console.WriteLine();
         }
     }
