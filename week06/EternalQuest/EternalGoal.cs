@@ -9,9 +9,10 @@ public class EternalGoal : Goal
 
     public override int RecordEvent()
     {
-        return 0;
+        return _points;
     }
 
+    // Eternal goals are never finished.
     public override bool IsComplete()
     {
         return false;
@@ -19,6 +20,6 @@ public class EternalGoal : Goal
 
     public override string GetStringRepresentation()
     {
-        return "";
+        return $"EternalGoal:{_shortName}|{_description}|{_points}";
     }
 }

@@ -10,18 +10,32 @@ public class SimpleGoal : Goal
         _isComplete = false;
     }
 
+    // Used when loading a saved goal that may already be complete.
+    public SimpleGoal(string name, string description, int points, bool isComplete)
+        : base(name, description, points)
+    {
+        _isComplete = isComplete;
+    }
+
     public override int RecordEvent()
     {
-        return 0;
+        if (_isComplete)
+        {
+            Console.WriteLine("This goal is already complete, so no points were added.");
+            return 0;
+        }
+
+        _isComplete = true;
+        return _points;
     }
 
     public override bool IsComplete()
     {
-        return false;
+        return _isComplete;
     }
 
     public override string GetStringRepresentation()
     {
-        return "";
+        return $"SimpleGoal:{_shortName}|{_description}|{_points}|{_isComplete}";
     }
 }
